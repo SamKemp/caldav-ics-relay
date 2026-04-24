@@ -1,0 +1,17 @@
+services:
+  caldav-ics-relay:
+    build: .
+    container_name: caldav-ics-relay
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      DATA_DIR: /data
+      CALDAV_USERNAME: calendar
+      CALDAV_PASSWORD: change-me
+      ICS_PUBLIC_TOKEN: change-this-long-random-token
+      CALENDAR_NAME: Relay Calendar
+      BASE_URL: http://localhost:3000
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
