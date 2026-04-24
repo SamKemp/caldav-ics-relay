@@ -4,4 +4,4 @@ dist
 ._*
 data
 coverage
-._*
+.vscode
